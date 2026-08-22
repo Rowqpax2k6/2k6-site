@@ -1,376 +1,56 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080000">
-
-<title>2к6 — Личный сайт</title>
-
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #050000;
-    color: #fff;
-    overflow-x: hidden;
-}
-
-/* =========================
-   ФОН
-========================= */
-
-body::before,
-body::after {
-    content: "";
-    position: fixed;
-    width: 500px;
-    height: 500px;
-    border-radius: 50%;
-    filter: blur(130px);
-    pointer-events: none;
-    z-index: -2;
-}
-
-body::before {
-    background: rgba(255, 0, 0, .25);
-    top: -180px;
-    left: -150px;
-    animation: floatOne 9s infinite alternate ease-in-out;
-}
-
-body::after {
-    background: rgba(180, 0, 0, .22);
-    right: -180px;
-    bottom: -150px;
-    animation: floatTwo 11s infinite alternate ease-in-out;
-}
-
-@keyframes floatOne {
-    from {
-        transform: translate(0, 0) scale(1);
-    }
-    to {
-        transform: translate(180px, 100px) scale(1.3);
-    }
-}
-
-@keyframes floatTwo {
-    from {
-        transform: translate(0, 0) scale(1);
-    }
-    to {
-        transform: translate(-160px, -100px) scale(1.35);
-    }
-}
-
-/* =========================
-   ЧАСТИЦЫ
-========================= */
-
-.particles {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-}
-
-.particle {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #ff1a1a;
-    border-radius: 50%;
-    box-shadow: 0 0 12px #ff0000;
-    opacity: .5;
-    animation: particleMove linear infinite;
-}
-
-@keyframes particleMove {
-    from {
-        transform: translateY(110vh);
-    }
-    to {
-        transform: translateY(-10vh);
-    }
-}
-
-/* =========================
-   NAV
-========================= */
-
-nav {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(5,0,0,.65);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid rgba(255,0,0,.12);
-    z-index: 100;
-}
-
-.logo {
-    font-size: 27px;
-    font-weight: 900;
-    color: #fff;
-    text-shadow:
-        0 0 10px #ff0000,
-        0 0 25px #ff0000;
-}
-
-.nav-links {
-    display: flex;
-    gap: 28px;
-}
-
-.nav-links a {
-    color: #bbb;
-    text-decoration: none;
-    transition: .3s;
-}
-
-.nav-links a:hover {
-    color: #ff3030;
-    text-shadow: 0 0 12px red;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    padding: 120px 20px 70px;
-    position: relative;
-}
-
-.hero-content {
-    animation: heroAppear 1.4s ease;
-}
-
-@keyframes heroAppear {
-    from {
-        opacity: 0;
-        transform: translateY(40px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.hero h1 {
-    font-size: clamp(90px, 20vw, 220px);
-    line-height: .8;
-    font-weight: 900;
-    letter-spacing: -12px;
-
-    background: linear-gradient(
-        90deg,
-        #ffffff,
-        #ff2525,
-        #ffffff,
-        #ff0000,
-        #ffffff
-    );
-
-    background-size: 300% auto;
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-
-    animation: shine 5s linear infinite;
-
-    filter:
-        drop-shadow(0 0 10px rgba(255,0,0,.8))
-        drop-shadow(0 0 35px rgba(255,0,0,.5));
-}
-
-@keyframes shine {
-    0% {
-        background-position: 0% center;
-    }
-
-    100% {
-        background-position: 300% center;
-    }
-}
-
-.hero p {
-    color: #999;
-    font-size: 20px;
-    margin: 30px 0;
-}
-
-.main-button {
-    display: inline-block;
-    padding: 15px 32px;
-    border-radius: 50px;
-    background: #e00000;
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-    box-shadow:
-        0 0 15px rgba(255,0,0,.7),
-        0 0 40px rgba(255,0,0,.25);
-
-    transition: .3s;
-}
-
-.
-  main-button:hover {
-    transform: translateY(-5px) scale(1.05);
-    background: #ff1111;
-    box-shadow:
-        0 0 25px red,
-        0 0 70px rgba(255,0,0,.6);
-}
-
-/* =========================
-   SECTIONS
-========================= */
-
-section {
-    min-height: 60vh;
-    padding: 110px 7%;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-}
-
-.section-title {
-    font-size: 46px;
-    margin-bottom: 45px;
-    color: #fff;
-    text-shadow:
-        0 0 10px red,
-        0 0 30px rgba(255,0,0,.6);
-}
-
-/* =========================
-   ABOUT
-========================= */
-
-.about-card {
-    max-width: 850px;
-    width: 100%;
-    padding: 45px;
-    border-radius: 25px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,0,0,.10),
-            rgba(255,255,255,.025)
-        );
-
-    border: 1px solid rgba(255,0,0,.25);
-
-    box-shadow:
-        inset 0 0 40px rgba(255,0,0,.03),
-        0 0 40px rgba(255,0,0,.08);
-
-    backdrop-filter: blur(15px);
-
-    transition: .4s;
-}
-
-.about-card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(255,0,0,.6);
-    box-shadow:
-        0 0 45px rgba(255,0,0,.18);
-}
-
-.about-card p {
-    font-size: 20px;
-    line-height: 1.9;
-    color: #ccc;
-}
-
-.about-card b {
-    color: #ff2929;
-    text-shadow: 0 0 15px red;
-}
-
-/* =========================
-   GAMES
-========================= */
-
-.game-cards {
-    width: 100%;
-    max-width: 1050px;
-
-    display: grid;
+display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 30px;
 }
 
 .game-card {
     position: relative;
+
     height: 280px;
+
     overflow: hidden;
+
     border-radius: 25px;
 
     border: 1px solid rgba(255,0,0,.25);
 
+    cursor: pointer;
+
+    transition: .4s;
+
     background: #100000;
-
-    box-shadow:
-        0 0 25px rgba(255,0,0,.08);
-
-    transition: .45s;
 }
 
 .game-card:hover {
-    transform: translateY(-12px) scale(1.02);
+    transform: translateY(-10px) scale(1.02);
+
     border-color: red;
 
     box-shadow:
-        0 0 25px rgba(255,0,0,.4),
-        0 0 70px rgba(255,0,0,.18);
+        0 0 30px rgba(255,0,0,.4),
+        0 0 70px rgba(255,0,0,.15);
 }
 
-.game-image {
+.game-card img {
     width: 100%;
     height: 100%;
 
     object-fit: cover;
 
-    transition: .7s;
+    filter: brightness(.6);
 
-    filter:
-        brightness(.65)
-        saturate(.9);
+    transition: .6s;
 }
 
-.game-card:hover .game-image {
+.game-card:hover img {
     transform: scale(1.1);
-    filter:
-        brightness(.75)
-        saturate(1.1);
+
+    filter: brightness(.75);
 }
 
 .game-card::after {
     content: "";
+
     position: absolute;
     inset: 0;
 
@@ -378,118 +58,209 @@ section {
         linear-gradient(
             to top,
             rgba(0,0,0,.95),
-            rgba(0,0,0,.15) 70%,
-            rgba(255,0,0,.04)
+            rgba(0,0,0,.1)
         );
 }
 
 .game-info {
     position: absolute;
-    bottom: 0;
-    left: 0;
+
     z-index: 2;
 
-    padding: 28px;
+    bottom: 0;
+    left: 0;
+
+    padding: 25px;
 }
 
 .game-info h3 {
     font-size: 30px;
-    margin-bottom: 8px;
 
     text-shadow:
-        0 0 10px red,
-        0 0 25px rgba(255,0,0,.5);
+        0 0 12px red,
+        0 0 25px rgba(255,0,0,.6);
 }
 
 .game-info p {
+    margin-top: 7px;
     color: #aaa;
 }
 
-/* =========================
-   SOCIALS
-========================= */
+/* ===== ЭКРАН ИГРЫ ===== */
 
-.socials {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    width: 100%;
-    max-width: 900px;
+.game-screen {
+    display: none;
+
+    min-height: 100vh;
+
+    padding: 120px 7% 80px;
+
+    animation: screenAppear .5s ease;
 }
 
-.social-card {
-    text-decoration: none;
-    color: white;
-
-    min-height: 190px;
-
+.game-screen.active {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+}
 
-    border-radius: 25px;
+@keyframes screenAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.back-button {
+    align-self: flex-start;
+
+    padding: 12px 22px;
+
+    margin-bottom: 35px;
+
+    border: 1px solid rgba(255,0,0,.5);
+
+    border-radius: 30px;
+
+    color: white;
+
+    background: rgba(255,0,0,.08);
+
+    cursor: pointer;
+
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: red;
+
+    box-shadow:
+        0 0 25px red;
+}
+
+.game-screen-title {
+    font-size: clamp(45px, 8vw, 80px);
+
+    margin-bottom: 45px;
+
+    text-shadow:
+        0 0 15px red,
+        0 0 45px rgba(255,0,0,.5);
+}
+
+.game-menu {
+    width: 100%;
+    max-width: 950px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 25px;
+}
+
+.game-option {
+    padding: 35px;
+
+    border-radius: 22px;
+
+    border: 1px solid rgba(255,0,0,.25);
 
     background:
         linear-gradient(
             145deg,
-            rgba(255,0,0,.10),
-            rgba(255,255,255,.025)
+            rgba(255,0,0,.1),
+            rgba(255,255,255,.02)
         );
+
+    cursor: pointer;
+
+    transition: .35s;
+}
+
+.game-option:hover {
+    transform: translateY(-8px);
+
+    border-color: red;
+
+    box-shadow:
+        0 0 35px rgba(255,0,0,.25);
+}
+
+.game-option-icon {
+    font-size: 35px;
+
+    margin-bottom: 15px;
+}
+
+.game-option h3 {
+    font-size: 23px;
+
+    margin-bottom: 8px;
+}
+
+.game-option p {
+    color: #888;
+}
+
+/* ===== СОЦСЕТИ ===== */
+
+.socials {
+    width: 100%;
+    max-width: 900px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+.social-card {
+    min-height: 190px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-decoration: none;
+
+    color: white;
+
+    border-radius: 25px;
 
     border: 1px solid rgba(255,0,0,.25);
 
-    transition: .4s;
+    background:
+        rgba(255,0,0,.05);
 
-    box-shadow:
-        0 0 25px rgba(255,0,0,.06);
+    transition: .4s;
 }
 
 .social-card:hover {
     transform: translateY(-10px);
-    border-color: red;
 
-    background:
-        linear-gradient(
-            145deg,
-            rgba(255,0,0,.18),
-            rgba(255,255,255,.035)
-        );
+    border-color: red;
 
     box-shadow:
         0 0 40px rgba(255,0,0,.3);
 }
 
 .social-icon {
-    width: 65px;
-    height: 65px;
+    font-size: 42px;
 
-    margin-bottom: 18px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    font-size: 35px;
-
-    border-radius: 18px;
-
-    background: #110000;
-
-    border: 1px solid rgba(255,0,0,.35);
-
-    box-shadow:
-        0 0 20px rgba(255,0,0,.15);
-
-    transition: .4s;
-}
-
-.social-card:hover .
-  social-icon {
-    transform: scale(1.15) rotate(-4deg);
-
-    box-shadow:
-        0 0 30px rgba(255,0,0,.55);
+    margin-bottom: 15px;
 }
 
 .social-card h3 {
@@ -497,46 +268,27 @@ section {
 }
 
 .social-card span {
-    color: #777;
     margin-top: 7px;
-    font-size: 14px;
+
+    color: #777;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* ===== FOOTER ===== */
 
 footer {
-    text-align: center;
     padding: 35px;
+
+    text-align: center;
+
     color: #555;
 
     border-top:
         1px solid rgba(255,0,0,.1);
 }
 
-/* =========================
-   SCROLL ANIMATION
-========================= */
+/* ===== МОБИЛЬНАЯ ВЕРСИЯ ===== */
 
-.reveal {
-    opacity: 0;
-    transform: translateY(45px);
-    transition:
-        opacity .8s ease,
-        transform .8s ease;
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* =========================
-   MOBILE
-========================= */
-
-@media (max-width: 800px) {
+@media(max-width: 800px) {
 
     .nav-links {
         display: none;
@@ -546,17 +298,17 @@ footer {
         justify-content: center;
     }
 
-    .hero h1 {
-        letter-spacing: -7px;
-    }
-
     .game-cards {
         grid-template-columns: 1fr;
     }
 
-    .socials {
+    .game-menu {
         grid-template-columns: 1fr;
-        max-width: 500px;
+    }
+
+    .
+    socials {
+        grid-template-columns: 1fr;
     }
 
     .about-card {
@@ -572,23 +324,16 @@ footer {
     }
 }
 
-@media (max-width: 500px) {
+@media(max-width: 500px) {
 
-    section {
-        padding: 90px 5%;
+    .screen {
+        padding-left: 5%;
+        padding-right: 5%;
     }
 
-    .hero {
-        padding-left: 15px;
-        padding-right: 15px;
-    }
-
-    .hero h1 {
-        font-size: 100px;
-    }
-
-    .hero p {
-        font-size: 16px;
+    .hero-title {
+        font-size: 105px;
+        letter-spacing: -7px;
     }
 
     .game-card {
@@ -600,62 +345,74 @@ footer {
 
 <body>
 
-<!-- Частицы -->
-<div class="particles">
+<!-- =========================
+     НАВИГАЦИЯ
+========================= -->
 
-    <span class="particle" style="left:5%; animation-duration:12s;"></span>
-    <span class="particle" style="left:13%; animation-duration:9s;"></span>
-    <span class="particle" style="left:22%; animation-duration:15s;"></span>
-    <span class="particle" style="left:31%; animation-duration:11s;"></span>
-    <span class="particle" style="left:43%; animation-duration:14s;"></span>
-    <span class="particle" style="left:52%; animation-duration:10s;"></span>
-    <span class="particle" style="left:64%; animation-duration:13s;"></span>
-    <span class="particle" style="left:73%; animation-duration:8s;"></span>
-    <span class="particle" style="left:84%; animation-duration:16s;"></span>
-    <span class="particle" style="left:94%; animation-duration:11s;"></span>
-
-</div>
-
-<!-- Навигация -->
 <nav>
 
-    <div class="logo">2к6</div>
+    <div class="logo">
+        2к6
+    </div>
 
     <div class="nav-links">
-        <a href="#about">Обо мне</a>
-        <a href="#games">Игры</a>
-        <a href="#socials">Соцсети</a>
+
+        <a href="#home">
+            Главная
+        </a>
+
+        <a href="#about">
+            Обо мне
+        </a>
+
+        <a href="#games">
+            Игры
+        </a>
+
+        <a href="#socials">
+            Соцсети
+        </a>
+
     </div>
 
 </nav>
+
 
 <!-- =========================
      ГЛАВНАЯ
 ========================= -->
 
-<section class="hero">
+<section
+    id="home"
+    class="screen"
+>
 
-    <div class="hero-content">
+    <h1 class="hero-title">
+        2к6
+    </h1>
 
-        <h1>2к6</h1>
+    <p class="hero-subtitle">
+        Личный сайт
+    </p>
 
-        <p>
-            Личный сайт. Добро пожаловать.
-        </p>
-
-        <a href="#about" class="main-button">
-            Начать просмотр ↓
-        </a>
-
-    </div>
+    <a
+        href="#about"
+        class="button"
+    >
+        Начать просмотр ↓
+    </a>
 
 </section>
+
 
 <!-- =========================
      ОБО МНЕ
 ========================= -->
 
-<section id="about" class="reveal">
+<section
+    id="about"
+    class="screen"
+>
 
     <h2 class="section-title">
         Обо мне
@@ -664,22 +421,32 @@ footer {
     <div class="about-card">
 
         <p>
+
             Я <b>2к6</b> — чёрный без хозяина.<br>
+
             Люблю казать инфу у макафон.<br>
+
             Мне нравится персик.<br>
+
             И это один хуй никто не прочитает.<br>
+
             Ебать голову. &lt;3
+
         </p>
 
     </div>
 
 </section>
 
+
 <!-- =========================
-     ИГРЫ
+     МОИ ИГРЫ
 ========================= -->
 
-<section id="games" class="reveal">
+<section
+    id="games"
+    class="screen"
+>
 
     <h2 class="section-title">
         Мои игры
@@ -687,43 +454,53 @@ footer {
 
     <div class="game-cards">
 
-        <!-- STANDOFF 2 -->
+        <!-- STANDOFF -->
 
-        <div class="game-card">
+        <div
+            class="game-card"
+            onclick="openGame('standoff')"
+        >
 
             <img
-                class="game-image"
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Standoff%202%20outcast%20logo.png"
                 alt="Standoff 2"
             >
 
             <div class="game-info">
 
-                <h3>Standoff 2</h3>
+                <h3>
+                    Standoff 2
+                </h3>
 
                 <p>
-                    Моя основная игра 🎮
+                    Нажми, чтобы открыть
                 </p>
 
             </div>
 
         </div>
 
+
         <!-- CS2 -->
-      <div class="game-card">
+
+        <div
+            class="game-card"
+            onclick="openGame('cs2')"
+        >
 
             <img
-                class="game-image"
                 src="https://commons.wikimedia.org/wiki/Special:FilePath/Counter-Strike%202%20logo.svg"
-                alt="Counter-Strike 2"
+                alt="CS2"
             >
 
             <div class="game-info">
 
-                <h3>CS2</h3>
+                <h3>
+                    CS2
+                </h3>
 
                 <p>
-                    Counter-Strike 2 🔫
+                    Нажми, чтобы открыть
                 </p>
 
             </div>
@@ -734,19 +511,460 @@ footer {
 
 </section>
 
+
+<!-- =========================
+     STANDOFF 2
+========================= -->
+
+<section
+    id="standoff"
+    class="game-screen"
+>
+
+    <button
+        class="back-button"
+        onclick="closeGame()"
+    >
+        ← Назад к играм
+    </button>
+
+    <h1 class="game-screen-title">
+        Standoff 2
+    </h1>
+
+    <div class="game-menu">
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                👤
+            </div>
+
+            <h3>
+                Мой профиль
+            </h3>
+
+            <p>
+                Здесь будет твой профиль Standoff 2
+            </p>
+
+        </div>
+
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                🏆
+            </div>
+
+            <h3>
+                Достижения
+            </h3>
+
+            <p>
+                Твои игровые достижения
+            </p>
+
+        </div>
+
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                📊
+            </div>
+
+            <h3>
+                Статистика
+            </h3>
+
+            <p>
+                <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>2к6 — Личный сайт</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #050000;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* ===== ФОН ===== */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    filter: blur(150px);
+    pointer-events: none;
+    z-index: -2;
+}
+
+body::before {
+    background: rgba(255, 0, 0, .25);
+    top: -200px;
+    left: -180px;
+    animation: glow1 9s infinite alternate ease-in-out;
+}
+
+body::after {
+    background: rgba(150, 0, 0, .25);
+    right: -200px;
+    bottom: -200px;
+    animation: glow2 11s infinite alternate ease-in-out;
+}
+
+@keyframes glow1 {
+    to {
+        transform: translate(220px, 130px) scale(1.3);
+    }
+}
+
+@keyframes glow2 {
+    to {
+        transform: translate(-180px, -120px) scale(1.3);
+    }
+}
+
+/* ===== НАВИГАЦИЯ ===== */
+
+nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5,0,0,.7);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255,0,0,.15);
+    z-index: 100;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: 900;
+    color: white;
+    text-shadow:
+        0 0 10px red,
+        0 0 30px red;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: #aaa;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #ff2020;
+    text-shadow: 0 0 15px red;
+}
+
+/* ===== ОБЩИЕ СЕКЦИИ ===== */
+
+.screen {
+    min-height: 100vh;
+    padding: 120px 7% 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.section-title {
+    font-size: 46px;
+    margin-bottom: 45px;
+    text-shadow:
+        0 0 12px red,
+        0 0 35px rgba(255,0,0,.5);
+}
+
+/* ===== ГЛАВНЫЙ ЭКРАН ===== */
+
+#home {
+    text-align: center;
+}
+
+.hero-title {
+    font-size: clamp(90px, 20vw, 220px);
+    font-weight: 900;
+    letter-spacing: -12px;
+
+    background: linear-gradient(
+        90deg,
+        white,
+        #ff2020,
+        white,
+        #ff0000,
+        white
+    );
+
+    background-size: 300% auto;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: shine 5s linear infinite;
+
+    filter:
+        drop-shadow(0 0 15px red)
+        drop-shadow(0 0 45px rgba(255,0,0,.5));
+}
+
+@keyframes shine {
+    from {
+        background-position: 0% center;
+    }
+
+    to {
+        background-position: 300% center;
+    }
+}
+
+.hero-subtitle {
+    color: #999;
+    font-size: 20px;
+    margin: 30px 0;
+}
+
+.button {
+    display: inline-block;
+    padding: 15px 32px;
+    border-radius: 50px;
+    background: #df0000;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+
+    box-shadow:
+        0 0 20px rgba(255,0,0,.6);
+
+    transition: .3s;
+}
+
+.button:hover {
+    transform: translateY(-5px) scale(1.05);
+    background: #ff1010;
+
+    box-shadow:
+        0 0 30px red,
+        0 0 70px rgba(255,0,0,.5);
+}
+
+/* ===== ОБО МНЕ ===== */
+
+.about-card {
+    max-width: 850px;
+    width: 100%;
+
+    padding: 45px;
+
+    border-radius: 25px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255,0,0,.1),
+            rgba(255,255,255,.02)
+        );
+
+    border: 1px solid rgba(255,0,0,.3);
+
+    backdrop-filter: blur(15px);
+
+    box-shadow:
+        0 0 40px rgba(255,0,0,.08);
+
+    transition: .4s;
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+
+    border-color: red;
+
+    box-shadow:
+        0 0 50px rgba(255,0,0,.2);
+}
+
+.about-card p {
+    font-size: 20px;
+    line-height: 1.9;
+    color: #ccc;
+}
+
+.about-card b {
+    color: #ff2020;
+    text-shadow: 0 0 15px red;
+}
+
+/* ===== ИГРЫ ===== */
+
+.game-cards {
+    width: 100%;
+    max-width: 1050px;
+    Статистика твоей игры
+            </p>
+
+        </div>
+
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                🎒
+            </div>
+
+            <h3>
+                Мои скины
+            </h3>
+
+            <p>
+                Здесь можно будет показать коллекцию
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CS2
+========================= -->
+
+<section
+    id="cs2"
+    class="game-screen"
+>
+
+    <button
+        class="back-button"
+        onclick="closeGame()"
+    >
+        ← Назад к играм
+    </button>
+
+    <h1 class="game-screen-title">
+        CS2
+    </h1>
+
+    <div class="game-menu">
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                🎮
+            </div>
+
+            <h3>
+                Steam
+            </h3>
+
+            <p>
+                Мой Steam-профиль
+            </p>
+
+        </div>
+
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                🏆
+            </div>
+
+            <h3>
+                Достижения
+            </h3>
+
+            <p>
+                Твои достижения в CS2
+            </p>
+
+        </div>
+
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                📊
+            </div>
+
+            <h3>
+                Статистика
+            </h3>
+
+            <p>
+                Игровая статистика
+            </p>
+
+        </div>
+
+
+        <div class="game-option">
+
+            <div class="game-option-icon">
+                🔫
+            </div>
+
+            <h3>
+                Любимое оружие
+            </h3>
+
+            <p>
+                Здесь можно указать любимое оружие
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
 <!-- =========================
      СОЦСЕТИ
 ========================= -->
 
-<section id="socials" class="reveal">
+<section
+    id="socials"
+    class="screen"
+>
 
     <h2 class="section-title">
         Соцсети
     </h2>
 
     <div class="socials">
-
-        <!-- TELEGRAM -->
 
         <a
             class="social-card"
@@ -759,13 +977,16 @@ footer {
                 ✈️
             </div>
 
-            <h3>Telegram</h3>
+            <h3>
+                Telegram
+            </h3>
 
-            <span>@v2k6v</span>
+            <span>
+                @v2k6v
+            </span>
 
         </a>
 
-        <!-- STEAM -->
 
         <a
             class="social-card"
@@ -778,13 +999,16 @@ footer {
                 🎮
             </div>
 
-            <h3>Steam</h3>
+            <h3>
+                Steam
+            </h3>
 
-            <span>Мой профиль</span>
+            <span>
+                Мой профиль
+            </span>
 
         </a>
 
-        <!-- TIKTOK -->
 
         <a
             class="social-card"
@@ -797,15 +1021,20 @@ footer {
                 ♪
             </div>
 
-            <h3>TikTok</h3>
+            <h3>
+                TikTok
+            </h3>
 
-            <span>@v2k870</span>
+            <span>
+                @v2k870
+            </span>
 
         </a>
 
     </div>
 
 </section>
+
 
 <!-- =========================
      FOOTER
@@ -817,40 +1046,76 @@ footer {
 
 </footer>
 
+
 <script>
 
 /* =========================
-   ПОЯВЛЕНИЕ БЛОКОВ
+   ОТКРЫТИЕ ИГРЫ
 ========================= */
 
-const revealElements =
-    document.querySelectorAll(".reveal");
+function openGame(game) {
 
-const observer =
-    new IntersectionObserver(
-        (entries) => {
+    /* Скрываем обычные разделы */
 
-            entries.forEach(entry => {
+    document.querySelectorAll(
+        ".screen"
+    ).forEach(section => {
 
-                if (entry.isIntersecting) {
+        section.style.display = "none";
 
-                    entry.target.classList.add("active");
+    });
+    
 
-                }
 
-            });
+    /* Показываем выбранную игру */
 
-        },
-        {
-            threshold: 0.15
-        }
-    );
+    const selected =
+        document.getElementById(game);
 
-revealElements.forEach(element => {
+    selected.classList.add("active");
 
-    observer.observe(element);
+    selected.style.display = "flex";
 
-});
+
+    /* Переходим наверх */
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* =========================
+   НАЗАД
+========================= */
+
+function closeGame() {
+
+    document.querySelectorAll(
+        ".screen"
+    ).forEach(section => {
+
+        section.style.display = "";
+
+    });
+    document.querySelectorAll(
+        ".game-screen"
+    ).forEach(section => {
+
+        section.classList.remove("active");
+
+    });
+
+
+    document.getElementById(
+        "games"
+    ).scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
 
 </script>
 
